@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exoplanet Hunter AI | NASA Space Apps 2025</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Animated Star Background -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand glow" href="#">
+                <i class="bi bi-stars"></i> Exoplanet Hunter
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#scanner"><i class="bi bi-rocket-takeoff"></i> Quick Scan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#upload"><i class="bi bi-cloud-upload"></i> Batch Upload</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stats"><i class="bi bi-graph-up"></i> Stats</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-new">
+        <div class="container text-center">
+            <div data-aos="fade-down" data-aos-duration="1000">
+                <h1 class="display-1 fw-bold text-white mb-4 glow-text">
+                    Discover New Worlds
+                </h1>
+                <p class="lead text-white-50 mb-5">
+                    AI-powered exoplanet detection using machine learning
+                </p>
+            </div>
+
+            <!-- Floating Stats -->
+            <div class="row justify-content-center g-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-md-3">
+                    <div class="floating-card">
+                        <div class="metric-value" id="hero-auc">0.951</div>
+                        <div class="metric-label">Model AUC</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="floating-card">
+                        <div class="metric-value" id="hero-predictions">0</div>
+                        <div class="metric-label">Scans Completed</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="floating-card">
+                        <div class="metric-value" id="hero-planets">0</div>
+                        <div class="metric-label">Planets Found</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator" data-aos="fade-up" data-aos-delay="500">
+                <i class="bi bi-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <div class="container my-5">
+
+        <!-- Planet Type Scanner -->
+        <section id="scanner" class="mb-5" data-aos="fade-up">
+            <div class="section-header text-center mb-5">
+                <h2 class="display-4 fw-bold glow-text">
+                    <i class="bi bi-radar"></i> Quick Planet Scanner
+                </h2>
+                <p class="text-white-50">Choose a planet type or upload your data</p>
+            </div>
+
+            <!-- Planet Type Selection -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="planet-card earth-like" onclick="scanPlanet('earth_like')">
+                        <div class="planet-icon">
+                            <div class="planet-sphere earth-sphere"></div>
+                        </div>
+                        <h4>Earth-Like</h4>
+                        <p class="text-white-50">Potentially habitable zone</p>
+                        <ul class="planet-specs">
+                            <li><i class="bi bi-circle-fill"></i> ~1 Earth radius</li>
+                            <li><i class="bi bi-thermometer-half"></i> ~300K surface temp</li>
+                            <li><i class="bi bi-clock"></i> ~130 day period</li>
+                        </ul>
+                        <button class="btn-scan">
+                            <i class="bi bi-search"></i> Scan This Type
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="planet-card hot-jupiter" onclick="scanPlanet('hot_jupiter')">
+                        <div class="planet-icon">
+                            <div class="planet-sphere jupiter-sphere"></div>
+                        </div>
+                        <h4>Hot Jupiter</h4>
+                        <p class="text-white-50">Giant gas planet, close orbit</p>
+                        <ul class="planet-specs">
+                            <li><i class="bi bi-circle-fill"></i> ~13 Earth radii</li>
+                            <li><i class="bi bi-thermometer-half"></i> ~1200K surface temp</li>
+                            <li><i class="bi bi-clock"></i> ~2-10 day period</li>
+                        </ul>
+                        <button class="btn-scan">
+                            <i class="bi bi-search"></i> Scan This Type
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="planet-card super-earth" onclick="scanPlanet('super_earth')">
+                        <div class="planet-icon">
+                            <div class="planet-sphere super-sphere"></div>
+                        </div>
+                        <h4>Super-Earth</h4>
+                        <p class="text-white-50">Larger than Earth, rocky</p>
+                        <ul class="planet-specs">
+                            <li><i class="bi bi-circle-fill"></i> ~3 Earth radii</li>
+                            <li><i class="bi bi-thermometer-half"></i> ~550K surface temp</li>
+                            <li><i class="bi bi-clock"></i> ~60 day period</li>
+                        </ul>
+                        <button class="btn-scan">
+                            <i class="bi bi-search"></i> Scan This Type
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scanning Animation -->
+            <div id="scanning-overlay" class="scanning-overlay" style="display: none;">
+                <div class="scanning-content">
+                    <div class="scanner-circle">
+                        <div class="scanner-pulse"></div>
+                        <i class="bi bi-radar"></i>
+                    </div>
+                    <h3 class="mt-4">Analyzing Candidate...</h3>
+                    <p class="text-white-50">Processing orbital parameters</p>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill" id="scan-progress"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Comparison Section -->
+            <section id="comparison" class="mb-5" data-aos="fade-up">
+                <div class="section-header text-center mb-5">
+                    <h2 class="display-4 fw-bold glow-text">
+                        <i class="bi bi-trophy"></i> Model Arena
+                    </h2>
+                    <p class="text-white-50">Compare performance across all AI models</p>
+                </div>
+
+                <!-- Model Leaderboard -->
+                <div class="glass-card mb-4">
+                    <h5 class="card-title-custom">
+                        <i class="bi bi-award"></i> Performance Leaderboard
+                    </h5>
+                    <div id="leaderboard-container"></div>
+                </div>
+
+                <!-- Comparative Charts -->
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="glass-card">
+                            <h5 class="card-title-custom">AUC Comparison</h5>
+                            <canvas id="auc-comparison-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="glass-card">
+                            <h5 class="card-title-custom">F1 Score Comparison</h5>
+                            <canvas id="f1-comparison-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Precision-Recall Comparison -->
+                <div class="glass-card mt-4">
+                    <h5 class="card-title-custom">Precision vs Recall</h5>
+                    <canvas id="precision-recall-chart"></canvas>
+                </div>
+            </section>
+
+            <!-- Multi-Model Results -->
+            <div id="multi-result-display" class="result-display" style="display: none;" data-aos="fade-up">
+                <div class="glass-card">
+                    <h4 class="card-title-custom text-center mb-4">
+                        <i class="bi bi-collection"></i> All Models Analysis
+                    </h4>
+
+                    <!-- Model Results Grid -->
+                    <div class="row g-3" id="model-results-grid"></div>
+
+                    <!-- Ensemble Result -->
+                    <div class="mt-4 p-4"
+                        style="background: rgba(236, 72, 153, 0.1); border-radius: 15px; border: 2px solid #ec4899;">
+                        <h5 class="text-center mb-3">
+                            <i class="bi bi-stars"></i> Ensemble Prediction
+                        </h5>
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div id="ensemble-badge" class="result-badge text-center">
+                                    <i class="bi bi-circle-fill"></i>
+                                    <span id="ensemble-prediction">-</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="metric-row">
+                                    <span class="metric-name">Ensemble Confidence</span>
+                                    <div class="metric-bar">
+                                        <div id="ensemble-bar" class="metric-fill"></div>
+                                        <span id="ensemble-text" class="metric-text">0%</span>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <small class="text-white-50">
+                                        Model Agreement: <strong id="model-agreement">-</strong>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary-custom mt-4 w-100" onclick="resetScanner()">
+                        <i class="bi bi-arrow-repeat"></i> Analyze Another Candidate
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Display -->
+            <div id="result-display" class="result-display" style="display: none;" data-aos="fade-up">
+                <div class="glass-card result-card">
+                    <div class="row align-items-center">
+                        <div class="col-md-5 text-center">
+                            <div id="result-planet-viz" class="result-planet-viz">
+                                <div class="result-planet-sphere"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="result-header">
+                                <h3 id="result-title">Analysis Complete</h3>
+                                <div id="result-badge" class="result-badge">
+                                    <i class="bi bi-circle-fill"></i>
+                                    <span id="result-prediction">PLANET</span>
+                                </div>
+                            </div>
+
+                            <div class="result-metrics">
+                                <div class="metric-row">
+                                    <span class="metric-name">Detection Confidence</span>
+                                    <div class="metric-bar">
+                                        <div id="confidence-bar" class="metric-fill"></div>
+                                        <span id="confidence-text" class="metric-text">0%</span>
+                                    </div>
+                                </div>
+
+                                <div class="metric-row mt-3">
+                                    <span class="metric-name">Planet Probability</span>
+                                    <div class="metric-bar">
+                                        <div id="probability-bar" class="metric-fill"></div>
+                                        <span id="probability-text" class="metric-text">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="result-details mt-4">
+                                <div class="detail-item">
+                                    <i class="bi bi-shield-check"></i>
+                                    <span>Confidence Level: <strong id="confidence-level">HIGH</strong></span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="bi bi-bullseye"></i>
+                                    <span>Threshold: <strong id="threshold-value">0.5</strong></span>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary-custom mt-4" onclick="resetScanner()">
+                                <i class="bi bi-arrow-repeat"></i> Scan Another
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drag & Drop Upload -->
+        <section id="upload" class="mb-5" data-aos="fade-up">
+            <div class="section-header text-center mb-5">
+                <h2 class="display-4 fw-bold glow-text">
+                    <i class="bi bi-cloud-upload"></i> Batch Analysis
+                </h2>
+                <p class="text-white-50">Upload CSV file with multiple planet candidates</p>
+            </div>
+
+            <div class="glass-card upload-zone" id="drop-zone">
+                <div class="upload-content">
+                    <div class="upload-icon">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                    </div>
+                    <h4>Drag & Drop CSV File</h4>
+                    <p class="text-white-50">or click to browse</p>
+                    <input type="file" id="file-input" accept=".csv" hidden>
+                    <button class="btn-secondary-custom" onclick="document.getElementById('file-input').click()">
+                        Choose File
+                    </button>
+                    <p class="mt-3 text-white-50 small">
+                        <a href="#" onclick="downloadTemplate()" class="text-cyan">Download CSV template</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Batch Results -->
+            <div id="batch-results-container" style="display: none;" class="mt-4">
+                <div class="glass-card">
+                    <div class="batch-summary">
+                        <div class="row text-center">
+                            <div class="col-md-4">
+                                <div class="summary-stat">
+                                    <div class="stat-icon"><i class="bi bi-file-earmark-text"></i></div>
+                                    <div class="stat-value" id="batch-total">0</div>
+                                    <div class="stat-label">Total Analyzed</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="summary-stat">
+                                    <div class="stat-icon success"><i class="bi bi-check-circle"></i></div>
+                                    <div class="stat-value" id="batch-planets">0</div>
+                                    <div class="stat-label">Planets Detected</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="summary-stat">
+                                    <div class="stat-icon"><i class="bi bi-percent"></i></div>
+                                    <div class="stat-value" id="batch-rate">0%</div>
+                                    <div class="stat-label">Detection Rate</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive mt-4">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Status</th>
+                                    <th>Confidence</th>
+                                    <th>Probability</th>
+                                </tr>
+                            </thead>
+                            <tbody id="batch-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Statistics -->
+        <section id="stats" class="mb-5" data-aos="fade-up">
+            <div class="section-header text-center mb-5">
+                <h2 class="display-4 fw-bold glow-text">
+                    <i class="bi bi-graph-up"></i> Mission Statistics
+                </h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="glass-card">
+                        <h5 class="card-title-custom">Model Performance</h5>
+                        <canvas id="performance-chart"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card">
+                        <h5 class="card-title-custom">Detection Distribution</h5>
+                        <canvas id="distribution-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="glass-card mt-4">
+                <h5 class="card-title-custom">
+                    <i class="bi bi-clock-history"></i> Recent Detections
+                </h5>
+                <div class="activity-feed" id="activity-feed">
+                    <div class="activity-placeholder">
+                        <i class="bi bi-inbox"></i>
+                        <p>No recent activity</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container text-center">
+            <div class="footer-content">
+                <p class="mb-2">
+                    <i class="bi bi-rocket-takeoff"></i>
+                    NASA Space Apps Challenge 2025
+                </p>
+                <p class="text-white-50 small">
+                    Exoplanet Detection AI | Powered by XGBoost & Machine Learning
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="notification-toast" class="toast align-items-center" role="alert">
+            <div class="d-flex">
+                <div class="toast-body" id="toast-message"></div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

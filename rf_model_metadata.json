@@ -1,0 +1,79 @@
+{
+  "model_type": "RandomForest",
+  "test_accuracy": 0.8857350800582242,
+  "test_auc": 0.9542297701857885,
+  "test_f1": 0.8650042992261393,
+  "n_estimators": 500,
+  "max_depth": 50,
+  "feature_columns": [
+    "period_log",
+    "depth_log",
+    "duration_log",
+    "prad_log",
+    "teq_log",
+    "koi_steff",
+    "koi_slogg",
+    "koi_srad",
+    "radius_ratio",
+    "depth_anomaly",
+    "stellar_density_proxy",
+    "temp_ratio",
+    "duration_period_ratio",
+    "koi_impact",
+    "koi_insol"
+  ],
+  "feature_medians": {
+    "period_log": 2.20525949979928,
+    "depth_log": 6.137727054086234,
+    "duration_log": 1.5703539807875324,
+    "prad_log": 1.2383742310432684,
+    "teq_log": 6.806829360392176,
+    "koi_steff": 5776.5,
+    "koi_slogg": 4.449,
+    "koi_srad": 0.979,
+    "radius_ratio": 0.0226424758721087,
+    "depth_anomaly": 0.1916119295113522,
+    "stellar_density_proxy": 4.468953082252329,
+    "temp_ratio": 0.1603406776522866,
+    "duration_period_ratio": 0.01910417207192322,
+    "koi_impact": 0.57,
+    "koi_insol": 156.91500000000002
+  },
+  "feature_importances": {
+    "period_log": 0.08203300346293016,
+    "depth_log": 0.06295282286940675,
+    "duration_log": 0.056095327473895194,
+    "prad_log": 0.1288534755775699,
+    "teq_log": 0.05892337291279603,
+    "koi_steff": 0.04131560415839015,
+    "koi_slogg": 0.023650488885201784,
+    "koi_srad": 0.023864098013423662,
+    "radius_ratio": 0.13303505863596352,
+    "depth_anomaly": 0.05227724149903024,
+    "stellar_density_proxy": 0.023495550244599945,
+    "temp_ratio": 0.062337286325499924,
+    "duration_period_ratio": 0.1542959936817447,
+    "koi_impact": 0.04173954233512562,
+    "koi_insol": 0.05513113392442238
+  },
+  "training_samples": 4938,
+  "validation_samples": 1364,
+  "test_samples": 1374,
+  "class_distribution": {
+    "train": {
+      "planets": 2469,
+      "non_planets": 2469
+    },
+    "test": {
+      "planets": 554,
+      "non_planets": 820
+    }
+  },
+  "confusion_matrix": {
+    "true_negatives": 714,
+    "false_positives": 106,
+    "false_negatives": 51,
+    "true_positives": 503
+  },
+  "random_seed": 42
+}

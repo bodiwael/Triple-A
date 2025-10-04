@@ -1,0 +1,81 @@
+{
+  "model_type": "GradientBoosting",
+  "test_accuracy": 0.888646288209607,
+  "test_auc": 0.9597406885621202,
+  "test_f1": 0.8684436801375753,
+  "n_estimators": 400,
+  "learning_rate": 0.02,
+  "max_depth": 8,
+  "subsample": 0.8,
+  "feature_columns": [
+    "period_log",
+    "depth_log",
+    "duration_log",
+    "prad_log",
+    "teq_log",
+    "koi_steff",
+    "koi_slogg",
+    "koi_srad",
+    "radius_ratio",
+    "depth_anomaly",
+    "stellar_density_proxy",
+    "temp_ratio",
+    "duration_period_ratio",
+    "koi_impact",
+    "koi_insol"
+  ],
+  "feature_medians": {
+    "period_log": 2.20525949979928,
+    "depth_log": 6.137727054086234,
+    "duration_log": 1.5703539807875324,
+    "prad_log": 1.2383742310432684,
+    "teq_log": 6.806829360392176,
+    "koi_steff": 5776.5,
+    "koi_slogg": 4.449,
+    "koi_srad": 0.979,
+    "radius_ratio": 0.0226424758721087,
+    "depth_anomaly": 0.1916119295113522,
+    "stellar_density_proxy": 4.468953082252329,
+    "temp_ratio": 0.1603406776522866,
+    "duration_period_ratio": 0.01910417207192322,
+    "koi_impact": 0.57,
+    "koi_insol": 156.91500000000002
+  },
+  "feature_importances": {
+    "period_log": 0.07742136057887748,
+    "depth_log": 0.05911182389773885,
+    "duration_log": 0.05921441282230758,
+    "prad_log": 0.12390404100417292,
+    "teq_log": 0.03994452439083332,
+    "koi_steff": 0.04597355624152766,
+    "koi_slogg": 0.020753186039535212,
+    "koi_srad": 0.023592055066932367,
+    "radius_ratio": 0.15000962879836163,
+    "depth_anomaly": 0.04337199231224586,
+    "stellar_density_proxy": 0.024084861181216045,
+    "temp_ratio": 0.04757501441821795,
+    "duration_period_ratio": 0.1792681484827862,
+    "koi_impact": 0.039447190557114674,
+    "koi_insol": 0.06632820420813242
+  },
+  "training_samples": 4938,
+  "validation_samples": 1364,
+  "test_samples": 1374,
+  "class_distribution": {
+    "train": {
+      "planets": 2469,
+      "non_planets": 2469
+    },
+    "test": {
+      "planets": 554,
+      "non_planets": 820
+    }
+  },
+  "confusion_matrix": {
+    "true_negatives": 716,
+    "false_positives": 104,
+    "false_negatives": 49,
+    "true_positives": 505
+  },
+  "random_seed": 42
+}

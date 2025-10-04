@@ -1,0 +1,63 @@
+{
+  "model_type": "CNN-BiLSTM-Attention",
+  "architecture": {
+    "cnn_filters": [
+      64,
+      128,
+      256
+    ],
+    "lstm_units": 128,
+    "attention": true,
+    "dropout_rate": 0.3,
+    "total_params": 791490
+  },
+  "training": {
+    "epochs": 107,
+    "batch_size": 64,
+    "optimizer": "adam",
+    "loss": "binary_crossentropy"
+  },
+  "test_accuracy": 0.6248294679399727,
+  "test_auc": 0.9531401349741961,
+  "test_f1": 0.0,
+  "feature_columns": [
+    "period_log",
+    "depth_log",
+    "duration_log",
+    "koi_prad",
+    "koi_teq",
+    "koi_steff",
+    "koi_slogg",
+    "koi_srad",
+    "radius_ratio",
+    "depth_anomaly",
+    "stellar_density_proxy",
+    "temp_ratio"
+  ],
+  "training_samples": 7330,
+  "validation_samples": 733,
+  "test_samples": 733,
+  "class_distribution": {
+    "train": {
+      "planets": 3665,
+      "non_planets": 3665
+    },
+    "test": {
+      "planets": 275,
+      "non_planets": 458
+    }
+  },
+  "confusion_matrix": {
+    "true_negatives": 458,
+    "false_positives": 0,
+    "false_negatives": 275,
+    "true_positives": 0
+  },
+  "best_metrics": {
+    "train_accuracy": 0.9165074825286865,
+    "val_accuracy": 0.8867667317390442,
+    "train_auc": 0.9690147042274475,
+    "val_auc": 0.9614562392234802
+  },
+  "random_seed": 42
+}

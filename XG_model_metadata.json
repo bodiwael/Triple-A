@@ -1,0 +1,43 @@
+{
+  "model_type": "XGBoost",
+  "test_auc": 0.9609976226116052,
+  "test_f1": 0.8725065047701648,
+  "optimal_threshold": 0.5166792273521423,
+  "feature_columns": [
+    "period_log",
+    "depth_log",
+    "duration_log",
+    "prad_log",
+    "teq_log",
+    "koi_steff",
+    "koi_slogg",
+    "koi_srad",
+    "radius_ratio",
+    "depth_anomaly",
+    "stellar_density_proxy",
+    "temp_ratio",
+    "duration_period_ratio",
+    "koi_impact",
+    "koi_insol"
+  ],
+  "feature_medians": {
+    "period_log": 2.20525949979928,
+    "depth_log": 6.137727054086234,
+    "duration_log": 1.5703539807875324,
+    "prad_log": 1.2383742310432684,
+    "teq_log": 6.806829360392176,
+    "koi_steff": 5776.5,
+    "koi_slogg": 4.449,
+    "koi_srad": 0.979,
+    "radius_ratio": 0.0226424758721087,
+    "depth_anomaly": 0.1916119295113522,
+    "stellar_density_proxy": 4.468953082252329,
+    "temp_ratio": 0.1603406776522866,
+    "duration_period_ratio": 0.01910417207192322,
+    "koi_impact": 0.57,
+    "koi_insol": 156.91500000000002
+  },
+  "training_samples": 4938,
+  "test_samples": 1374,
+  "random_seed": 42
+}
